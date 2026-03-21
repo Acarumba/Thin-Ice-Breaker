@@ -34,4 +34,66 @@ def sobel_edge_detection(image):
 # Load image
 print(f"Loading image: {image_path}")
 try:
-    img = Image.open(image_path
+    img = Image.open(image_path)
+except FileNotFoundError:
+    print(f"Error: Could not find image '{image_path}'")
+    sys.exit(1)
+
+# Resize if too large
+max_size = 800
+if max(img.size) > max_size:
+    ratio = max_size / max(img.size)
+    new_size = tuple([int(x * ratio) for x in img.size])
+    img = img.resize(new_size, Image.Resampling.LANCZOS)
+    print(f"Resized to: {img.size}")
+
+# Convert to grayscale
+img_array = np.array(img)
+gray_image = rgb_to_grayscale(img_array)
+
+print(f"Processing {gray_image.shape[0]}x{gray_image.shape[1]} image...")
+
+# Detect edges
+edges = sobel_edge_detection(gray_image)
+
+# Thresholds
+thresholds = [20, 40, 60]
+
+# Visualize
+fig, axes = plt.subplots(2, 3, figsize=(15, 10))
+fig.patch.set_facecolor('#111111')
+
+axes[0, 0].imshow(img)
+axes[0, 0].set_title('Original Image', color='white')
+axes[0, 0].axis('off')
+
+axes[0, 1].imshow(gray_image, cmap='gray')
+axes[0, 1].set_title('Grayscale', color='white')
+axes[0, 1].axis('off')
+
+# Changed from 'hot' to 'gray' for edge magnitude - less dramatic, more useful
+axes[0, 2].imshow(edges, cmap='gray')
+axes[0, 2].set_title('Edge Magnitude', color='white')
+axes[0, 2].axis('off')
+
+for i, thresh in enumerate(thresholds):
+    binary = np.zeros_like(edges)
+    binary[edges > thresh] = 255
+
+    axes[1, i].imshow(binary, cmap='gray')
+    axes[1, i].set_title(f'Threshold = {thresh}', color='white')
+    axes[1, i].axis('off')
+
+    edge_percentage = 100 * np.sum(binary > 0) / binary.size
+    axes[1, i].text(10, 30, f'{edge_percentage:.1f}% edges',
+                    color='white', fontsize=10,
+                    bbox=dict(boxstyle='round', facecolor='black', alpha=0.7))
+
+for ax in axes.flat:
+    ax.set_facecolor('#111111')
+
+plt.tight_layout()
+plt.savefig('real_image_edges.png', dpi=150, facecolor='#111111')
+
+print("\nEdge Detection Complete!")
+print(f"Saved: real_image_edges.png")
