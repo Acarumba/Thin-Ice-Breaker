@@ -24,18 +24,9 @@ Image processing algorithms built from first principles:
 **Libraries:** NumPy, SciPy, Matplotlib, Pillow  
 **Concepts:** Control theory, state estimation, graph algorithms, computer vision, linear algebra
 
-## Approach
-
-No black boxes - every algorithm implemented from mathematical foundations to understand HOW and WHY they work, not just that they work.
-
 ## Purpose
 
 Building the technical foundation for:
 - Autonomous agricultural systems in Nigeria
 - Efficient, scalable food production
-- Eventually, space infrastructure and extraterrestrial manufacturing
-
----
-
-*From Lagos to Mars*
-*Ferrum ferro acuitur*
+- Eventually, space infrastructure and extraterrestrial manufacturing.
